@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
           node-version: '20'
       - name: Install
         working-directory: frontend
-        run: npm ci || npm install
+        run: npm ci || npm install --legacy-peer-deps
       - name: Typecheck
         working-directory: frontend
         run: npx tsc --noEmit
