@@ -66,9 +66,12 @@ def validate_server_config_text(text: str) -> dict[str, Any]:
     def _int(name, lo=None, hi=None):
         v = obj.get(name)
         if isinstance(v, int):
-            if lo is not None and v < lo: res["errors"].append(f"{name} must be >= {lo}.")
-            if hi is not None and v > hi: res["errors"].append(f"{name} must be <= {hi}.")
-    _int("port_from", 1, 65535); _int("port_to", 1, 65535)
+            if lo is not None and v < lo:
+                res["errors"].append(f"{name} must be >= {lo}.")
+            if hi is not None and v > hi:
+                res["errors"].append(f"{name} must be <= {hi}.")
+    _int("port_from", 1, 65535)
+    _int("port_to", 1, 65535)
     if isinstance(obj.get("port_from"), int) and isinstance(obj.get("port_to"), int) and obj["port_from"] > obj["port_to"]:
         res["errors"].append("port_from must be <= port_to.")
     _int("peer_expiration_time_in_seconds", 60, 3600)

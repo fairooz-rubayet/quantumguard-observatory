@@ -2,9 +2,7 @@
 
 import json
 import platform
-import re
 import shutil
-import socket
 import subprocess
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone

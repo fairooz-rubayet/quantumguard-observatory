@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import os
@@ -292,7 +292,8 @@ def connect_client(*, options_path: str, auth_path: str, binary_path: str = "", 
     try:
         proc = subprocess.Popen(cmd, stdout=logf, stderr=subprocess.STDOUT, cwd=str(Path(bin_path).parent))
     except Exception as e:
-        logf.write(f"START ERROR: {e}\n".encode()); logf.close()
+        logf.write(f"START ERROR: {e}\n".encode())
+        logf.close()
         return {"ok": False, "error": "START_FAILED", "message": f"{e.__class__.__name__}: {e}"}
     logf.close()
     time.sleep(2.0)

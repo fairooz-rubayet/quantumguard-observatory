@@ -1,9 +1,8 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
-from app.core.config import settings
 from app.core.storage import init_db
 from app.api.overview import router as overview_router
 from app.api.protocol import router as protocol_router
